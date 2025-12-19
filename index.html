@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pause</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="universe"></div>
+
+    <div id="welcome-screen">
+        <div class="welcome-logo"></div>
+        <h1 class="welcome-title">Pause</h1>
+        <p class="welcome-subtitle">Find your center.</p>
+        <button id="start-btn">Begin</button>
+    </div>
+
+    <div id="app" class="hidden-initially">
+        <header>
+            <h1>Pause</h1>
+        </header>
+
+        <main>
+            <div class="circle-container">
+                <div class="breathing-circle" id="circle"></div>
+            </div>
+            <div class="instruction-text" id="instruction">Ready?</div>
+        </main>
+
+        <footer>
+            <button id="info-btn" class="icon-btn" aria-label="About this app">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+            </button>
+            <button id="mute-btn" class="icon-btn" aria-label="Toggle mute">
+                <!-- Volume Up Icon (Default) -->
+                <svg id="icon-sound-on" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <!-- Volume Off Icon (Hidden initially) -->
+                <svg id="icon-sound-off" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+        </footer>
+
+        <audio id="bg-music" loop>
+            <source src="assets/audio/ambient.mp3" type="audio/mpeg">
+        </audio>
+
+        <div id="info-modal" class="modal hidden">
+            <div class="modal-content">
+                <button id="close-modal" class="close-btn">&times;</button>
+                <h2>About Pause</h2>
+                <p><strong>Pause</strong> is designed to help you relax using the 4-7-8 breathing technique, a simple
+                    method to reduce anxiety and aid sleep.</p>
+                <ul>
+                    <li><strong>Inhale</strong> quietly through the nose for 4 seconds.</li>
+                    <li><strong>Hold</strong> the breath for 7 seconds.</li>
+                    <li><strong>Exhale</strong> forcefully through the mouth for 8 seconds.</li>
+                </ul>
+                <p>Follow the circle and the on-screen text. Let the rhythm guide you to a state of calm.</p>
+                <div class="credits">Music: "Meditation Impromptu 01" by Kevin MacLeod (incompetech.com)<br>Licensed
+                    under Creative Commons: By Attribution 4.0 License</div>
+                <div class="credits">Designed for calm.</div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>
